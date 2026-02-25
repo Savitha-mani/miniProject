@@ -1,0 +1,35 @@
+name: Java Maven Pipeline
+
+on:
+  push:
+    branches: [ "master" ]
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+      # STAGE 1: CHECKOUT
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # STAGE 2: SETUP + CACHING (The "Other Way")
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          # This ensures it installs once and caches for later
+          cache: maven 
+
+      # STAGE 3: BUILD
+      - name: Compile Code
+        run: mvn -B clean compile -DskipTests
+
+      # STAGE 4: TEST
+      - name: Run Tests
+        run: mvn -B test
+
+      # STAGE 5: DEPLOY (Placeholder)
+      - name: Package and Deploy
+        run: echo "Code is built and tested. Ready for deployment!"
